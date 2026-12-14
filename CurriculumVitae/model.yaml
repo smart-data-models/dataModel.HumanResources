@@ -5,7 +5,7 @@ CurriculumVitae:
       description: A Person data
       properties:
         avatar:
-          description: 'Link adn alternative description to the file wth the picture, thumbnail or avatar'
+          description: Link adn alternative description to the file wth the picture, thumbnail or avatar
           properties:
             alt:
               description: Alternative description of the image
@@ -45,63 +45,69 @@ CurriculumVitae:
           type: string
         contact:
           anyOf:
-            - publicProfiles:
-                description: Online services that provide a way to contact a person without exposing mail or phone number.
-                items:
-                  properties:
-                    URL:
-                      description: Link to the candidate's profiles
-                      format: uri
-                      type: string
-                      x-ngsi:
-                        type: Property
-                    type:
-                      description: Public profiles in social networks or equivalent resources
-                      enum:
-                        - github
-                        - linkedin
-                        - manfred
-                        - other
-                        - stackoverflow
-                        - twitter
-                        - xing
-                        - website
-                      type: string
-                      x-ngsi:
-                        type: Property
-                  type: object
-                type: array
-                x-ngsi:
-                  type: Property
-            - phoneNumbers:
-                description: Phone numbers to contact the candidate
-                items:
-                  properties:
-                    countryCode:
-                      description: Country calling code as defined in International Telecommunication Union (ITU) standards E.123 and E.164.
-                      type: number
-                      x-ngsi:
-                        type: Property
-                    number:
-                      description: Phone number without the country prefix
-                      type: string
-                      x-ngsi:
-                        type: Property
-                  type: object
-                type: array
-                x-ngsi:
-                  type: Property
-            - contactMails:
-                description: Contact emails of the candidate
-                items:
-                  description: Every contact email of the candidate
-                  format: email
-                  type: string
+            - properties:
+                publicProfiles:
+                  description: Online services that provide a way to contact a person without exposing mail or phone number.
+                  items:
+                    properties:
+                      URL:
+                        description: Link to the candidate's profiles
+                        format: uri
+                        type: string
+                        x-ngsi:
+                          type: Property
+                      type:
+                        description: Public profiles in social networks or equivalent resources
+                        enum:
+                          - github
+                          - linkedin
+                          - manfred
+                          - other
+                          - stackoverflow
+                          - twitter
+                          - xing
+                          - website
+                        type: string
+                        x-ngsi:
+                          type: Property
+                    type: object
+                  type: array
                   x-ngsi:
                     type: Property
-                type: array
-                x-ngsi:
-                  type: Property
+              type: object
+            - properties:
+                phoneNumbers:
+                  description: Phone numbers to contact the candidate
+                  items:
+                    properties:
+                      countryCode:
+                        description: Country calling code as defined in International Telecommunication Union (ITU) standards E.123 and E.164.
+                        type: number
+                        x-ngsi:
+                          type: Property
+                      number:
+                        description: Phone number without the country prefix
+                        type: string
+                        x-ngsi:
+                          type: Property
+                    type: object
+                  type: array
+                  x-ngsi:
+                    type: Property
+              type: object
+            - properties:
+                contactMails:
+                  description: Contact emails of the candidate
+                  items:
+                    description: Every contact email of the candidate
+                    format: email
+                    type: string
+                    x-ngsi:
+                      type: Property
+                  type: array
+                  x-ngsi:
+                    type: Property
+              type: object
           description: A way to contact a specific person
           type: object
           x-ngsi:
@@ -112,81 +118,49 @@ CurriculumVitae:
           x-ngsi:
             type: Property
         location:
-          description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+          description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
           oneOf:
-            - bbox:
-                items:
-                  type: number
-                minItems: 4
-                type: array
-              coordinates:
-                items:
-                  type: number
-                minItems: 2
-                type: array
-              type:
-                enum:
-                  - Point
-                type: string
-            - bbox:
-                items:
-                  type: number
-                minItems: 4
-                type: array
-              coordinates:
-                items:
+            - description: Geojson reference to the item. Point
+              properties:
+                bbox:
+                  description: BBox of the  Point
                   items:
                     type: number
-                  minItems: 2
-                  type: array
-                minItems: 2
-                type: array
-              type:
-                enum:
-                  - LineString
-                type: string
-            - bbox:
-                items:
-                  type: number
-                minItems: 4
-                type: array
-              coordinates:
-                items:
-                  items:
-                    items:
-                      type: number
-                    minItems: 2
-                    type: array
                   minItems: 4
                   type: array
-                type: array
-              type:
-                enum:
-                  - Polygon
-                type: string
-            - bbox:
-                items:
-                  type: number
-                minItems: 4
-                type: array
-              coordinates:
-                items:
+                  x-ngsi:
+                    type: Property
+                coordinates:
+                  description: Coordinates of the Point
                   items:
                     type: number
                   minItems: 2
                   type: array
-                type: array
-              type:
-                enum:
-                  - MultiPoint
-                type: string
-            - bbox:
-                items:
-                  type: number
-                minItems: 4
-                type: array
-              coordinates:
-                items:
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - Point
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON Point
+              type: object
+              x-ngsi:
+                type: GeoProperty
+            - description: Geojson reference to the item. LineString
+              properties:
+                bbox:
+                  description: BBox coordinates of the LineString
+                  items:
+                    type: number
+                  minItems: 4
+                  type: array
+                  x-ngsi:
+                    type: Property
+                coordinates:
+                  description: Coordinates of the LineString
                   items:
                     items:
                       type: number
@@ -194,32 +168,145 @@ CurriculumVitae:
                     type: array
                   minItems: 2
                   type: array
-                type: array
-              type:
-                enum:
-                  - MultiLineString
-                type: string
-            - bbox:
-                items:
-                  type: number
-                minItems: 4
-                type: array
-              coordinates:
-                items:
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - LineString
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON LineString
+              type: object
+              x-ngsi:
+                type: GeoProperty
+            - description: Geojson reference to the item. Polygon
+              properties:
+                bbox:
+                  description: BBox coordinates of the Polygon
+                  items:
+                    type: number
+                  minItems: 4
+                  type: array
+                  x-ngsi:
+                    type: Property
+                coordinates:
+                  description: Coordinates of the Polygon
                   items:
                     items:
-                      items:
-                        type: number
+                      items: {}
                       minItems: 2
                       type: array
                     minItems: 4
                     type: array
                   type: array
-                type: array
-              type:
-                enum:
-                  - MultiPolygon
-                type: string
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - Polygon
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON Polygon
+              type: object
+              x-ngsi:
+                type: GeoProperty
+            - description: Geojson reference to the item. MultiPoint
+              properties:
+                bbox:
+                  description: BBox coordinates of the LineString
+                  items:
+                    type: number
+                  minItems: 4
+                  type: array
+                  x-ngsi:
+                    type: Property
+                coordinates:
+                  description: Coordinates of the MulitPoint
+                  items:
+                    items:
+                      type: number
+                    minItems: 2
+                    type: array
+                  type: array
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - MultiPoint
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON MultiPoint
+              type: object
+              x-ngsi:
+                type: GeoProperty
+            - description: Geojson reference to the item. MultiLineString
+              properties:
+                bbox:
+                  description: BBox coordinates of the LineString
+                  items:
+                    type: number
+                  minItems: 4
+                  type: array
+                  x-ngsi:
+                    type: Property
+                coordinates:
+                  description: Coordinates of the MultiLineString
+                  items:
+                    items:
+                      items: {}
+                      minItems: 2
+                      type: array
+                    minItems: 2
+                    type: array
+                  type: array
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - MultiLineString
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON MultiLineString
+              type: object
+              x-ngsi:
+                type: GeoProperty
+            - description: Geojson reference to the item. MultiLineString
+              properties:
+                bbox:
+                  items:
+                    type: number
+                  minItems: 4
+                  type: array
+                coordinates:
+                  description: Coordinates of the MultiPolygon
+                  items:
+                    items:
+                      items: {}
+                      minItems: 4
+                      type: array
+                    type: array
+                  type: array
+                  x-ngsi:
+                    type: Property
+                type:
+                  enum:
+                    - MultiPolygon
+                  type: string
+              required:
+                - type
+                - coordinates
+              title: GeoJSON MultiPolygon
+              type: object
+              x-ngsi:
+                type: GeoProperty
           x-ngsi:
             type: GeoProperty
         name:
@@ -231,43 +318,43 @@ CurriculumVitae:
           description: Surname o Surnames of the person
           type: string
         title:
-          description: 'Role, relationship or activity related to the person.'
+          description: Role, relationship or activity related to the person.
           type: string
       type: object
     address:
       description: The mailing address
       properties:
         addressCountry:
-          description: 'The country. For example, Spain'
+          description: The country. For example, Spain
           type: string
           x-ngsi:
             model: https://schema.org/addressCountry
             type: Property
         addressLocality:
-          description: 'The locality in which the street address is, and which is in the region'
+          description: The locality in which the street address is, and which is in the region
           type: string
           x-ngsi:
             model: https://schema.org/addressLocality
             type: Property
         addressRegion:
-          description: 'The region in which the locality is, and which is in the country'
+          description: The region in which the locality is, and which is in the country
           type: string
           x-ngsi:
             model: https://schema.org/addressRegion
             type: Property
         district:
-          description: 'A district is a type of administrative division that, in some countries, is managed by the local government'
+          description: A district is a type of administrative division that, in some countries, is managed by the local government
           type: string
           x-ngsi:
             type: Property
         postOfficeBoxNumber:
-          description: 'The post office box number for PO box addresses. For example, 03578'
+          description: The post office box number for PO box addresses. For example, 03578
           type: string
           x-ngsi:
             model: https://schema.org/postOfficeBoxNumber
             type: Property
         postalCode:
-          description: 'The postal code. For example, 24004'
+          description: The postal code. For example, 24004
           type: string
           x-ngsi:
             model: https://schema.org/https://schema.org/postalCode
@@ -302,63 +389,69 @@ CurriculumVitae:
       properties:
         contact:
           anyOf:
-            - publicProfiles:
-                description: Online services that provide a way to contact a person without exposing mail or phone number.
-                items:
-                  properties:
-                    URL:
-                      description: Link to the candidate's profiles
-                      format: uri
-                      type: string
-                      x-ngsi:
-                        type: Property
-                    type:
-                      description: Public profiles in social networks or equivalent resources
-                      enum:
-                        - github
-                        - linkedin
-                        - manfred
-                        - other
-                        - stackoverflow
-                        - twitter
-                        - xing
-                        - website
-                      type: string
-                      x-ngsi:
-                        type: Property
-                  type: object
-                type: array
-                x-ngsi:
-                  type: Property
-            - phoneNumbers:
-                description: Phone numbers to contact the candidate
-                items:
-                  properties:
-                    countryCode:
-                      description: Country calling code as defined in International Telecommunication Union (ITU) standards E.123 and E.164.
-                      type: number
-                      x-ngsi:
-                        type: Property
-                    number:
-                      description: Phone number without the country prefix
-                      type: string
-                      x-ngsi:
-                        type: Property
-                  type: object
-                type: array
-                x-ngsi:
-                  type: Property
-            - contactMails:
-                description: Contact emails of the candidate
-                items:
-                  description: Every contact email of the candidate
-                  format: email
-                  type: string
+            - properties:
+                publicProfiles:
+                  description: Online services that provide a way to contact a person without exposing mail or phone number.
+                  items:
+                    properties:
+                      URL:
+                        description: Link to the candidate's profiles
+                        format: uri
+                        type: string
+                        x-ngsi:
+                          type: Property
+                      type:
+                        description: Public profiles in social networks or equivalent resources
+                        enum:
+                          - github
+                          - linkedin
+                          - manfred
+                          - other
+                          - stackoverflow
+                          - twitter
+                          - xing
+                          - website
+                        type: string
+                        x-ngsi:
+                          type: Property
+                    type: object
+                  type: array
                   x-ngsi:
                     type: Property
-                type: array
-                x-ngsi:
-                  type: Property
+              type: object
+            - properties:
+                phoneNumbers:
+                  description: Phone numbers to contact the candidate
+                  items:
+                    properties:
+                      countryCode:
+                        description: Country calling code as defined in International Telecommunication Union (ITU) standards E.123 and E.164.
+                        type: number
+                        x-ngsi:
+                          type: Property
+                      number:
+                        description: Phone number without the country prefix
+                        type: string
+                        x-ngsi:
+                          type: Property
+                    type: object
+                  type: array
+                  x-ngsi:
+                    type: Property
+              type: object
+            - properties:
+                contactMails:
+                  description: Contact emails of the candidate
+                  items:
+                    description: Every contact email of the candidate
+                    format: email
+                    type: string
+                    x-ngsi:
+                      type: Property
+                  type: array
+                  x-ngsi:
+                    type: Property
+              type: object
           description: A way to contact a specific person
           type: object
           x-ngsi:
@@ -374,7 +467,7 @@ CurriculumVitae:
                 x-ngsi:
                   type: Property
               title:
-                description: 'Short description of the goals like Learn German, Become Team Leader, Work in a Silicon Valley Company'
+                description: Short description of the goals like Learn German, Become Team Leader, Work in a Silicon Valley Company
                 type: string
                 x-ngsi:
                   type: Property
@@ -388,9 +481,9 @@ CurriculumVitae:
           description: Preferences of the Candidate to accept the work
           properties:
             discardedCompetences:
-              description: 'Skills, tools, domains or methodologies I don''t like to work with'
+              description: Skills, tools, domains or methodologies I don't like to work with
               items:
-                description: 'Any competence used to complete professional tasks (tools proficiency as ''Excel'', technologies mastered as ''JAVA'', practices learned as ''TDD'', hardware you know how to handle as vehicles or construction tools, and know-how domains as ''banking'' or ''russia'')'
+                description: Any competence used to complete professional tasks (tools proficiency as 'Excel', technologies mastered as 'JAVA', practices learned as 'TDD', hardware you know how to handle as vehicles or construction tools, and know-how domains as 'banking' or 'russia')
                 properties:
                   description:
                     description: Description of the competence
@@ -439,7 +532,7 @@ CurriculumVitae:
             discardedRoles:
               description: Type of roles I don't like to adopt
               items:
-                description: 'Preferred roles like Project Manager, CIO, etc'
+                description: Preferred roles like Project Manager, CIO, etc
                 type: string
                 x-ngsi:
                   type: Property
@@ -447,9 +540,9 @@ CurriculumVitae:
               x-ngsi:
                 type: Property
             preferredCompetences:
-              description: 'Skills, tools, domains or methodologies I like to work with'
+              description: Skills, tools, domains or methodologies I like to work with
               items:
-                description: 'Any competence used to complete professional tasks (tools proficiency as ''Excel'', technologies mastered as ''JAVA'', practices learned as ''TDD'', hardware you know how to handle as vehicles or construction tools, and know-how domains as ''banking'' or ''russia'')'
+                description: Any competence used to complete professional tasks (tools proficiency as 'Excel', technologies mastered as 'JAVA', practices learned as 'TDD', hardware you know how to handle as vehicles or construction tools, and know-how domains as 'banking' or 'russia')
                 properties:
                   description:
                     description: Description of the competence
@@ -496,7 +589,7 @@ CurriculumVitae:
               x-ngsi:
                 type: Property
             preferredRoles:
-              description: 'Preferred roles like ''Product Manager'', ''Chef'', ''Teacher'''
+              description: Preferred roles like 'Product Manager', 'Chef', 'Teacher'
               items:
                 description: Every role description
                 type: string
@@ -537,26 +630,22 @@ CurriculumVitae:
                   type: object
                 perks:
                   allOf:
-                    - mustHave:
-                        description: Perks a new position must have to be considered
-                        items:
-                          description: Mandatory requirements
-                          type: string
+                    - properties:
+                        mustHave:
+                          description: Perks a new position must have to be considered
+                          items: {}
+                          type: array
                           x-ngsi:
                             type: Property
-                        type: array
-                        x-ngsi:
-                          type: Property
-                    - niceToHave:
-                        description: Perks a new position should have to be considered
-                        items:
-                          description: Items in retribution nice to have
-                          type: string
+                      type: object
+                    - properties:
+                        niceToHave:
+                          description: Perks a new position should have to be considered
+                          items: {}
+                          type: array
                           x-ngsi:
                             type: Property
-                        type: array
-                        x-ngsi:
-                          type: Property
+                      type: object
                   description: Other non-monetary retribution
                   type: object
                   x-ngsi:
@@ -629,169 +718,19 @@ CurriculumVitae:
                     properties:
                       distanceFromMunicipality:
                         description: Distance from municipality accepted by the candidate
-                        properties:
-                          amount:
-                            description: Number of miles / km
-                            type: integer
-                            x-ngsi:
-                              type: Property
-                          unit:
-                            description: 'Unit of measure, Kilometers or Miles'
-                            enum:
-                              - Km
-                              - Mi
-                            type: string
-                            x-ngsi:
-                              type: Property
+                        properties: {}
                         type: object
                         x-ngsi:
                           type: Property
                       location:
-                        description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+                        description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
                         oneOf:
-                          - description: Geojson reference to the item. Point
-                            properties:
-                              bbox:
-                                items:
-                                  type: number
-                                minItems: 4
-                                type: array
-                              coordinates:
-                                items:
-                                  type: number
-                                minItems: 2
-                                type: array
-                              type:
-                                enum:
-                                  - Point
-                                type: string
-                            required:
-                              - type
-                              - coordinates
-                            title: GeoJSON Point
-                            type: object
-                            x-ngsi:
-                              type: GeoProperty
-                          - description: Geojson reference to the item. LineString
-                            properties:
-                              bbox:
-                                items:
-                                  type: number
-                                minItems: 4
-                                type: array
-                              coordinates:
-                                items:
-                                  items:
-                                  minItems: 2
-                                  type: array
-                                minItems: 2
-                                type: array
-                              type:
-                                enum:
-                                  - LineString
-                                type: string
-                            required:
-                              - type
-                              - coordinates
-                            title: GeoJSON LineString
-                            type: object
-                            x-ngsi:
-                              type: GeoProperty
-                          - description: Geojson reference to the item. Polygon
-                            properties:
-                              bbox:
-                                items:
-                                  type: number
-                                minItems: 4
-                                type: array
-                              coordinates:
-                                items:
-                                  items:
-                                  minItems: 4
-                                  type: array
-                                type: array
-                              type:
-                                enum:
-                                  - Polygon
-                                type: string
-                            required:
-                              - type
-                              - coordinates
-                            title: GeoJSON Polygon
-                            type: object
-                            x-ngsi:
-                              type: GeoProperty
-                          - description: Geojson reference to the item. MultiPoint
-                            properties:
-                              bbox:
-                                items:
-                                  type: number
-                                minItems: 4
-                                type: array
-                              coordinates:
-                                items:
-                                  items:
-                                  minItems: 2
-                                  type: array
-                                type: array
-                              type:
-                                enum:
-                                  - MultiPoint
-                                type: string
-                            required:
-                              - type
-                              - coordinates
-                            title: GeoJSON MultiPoint
-                            type: object
-                            x-ngsi:
-                              type: GeoProperty
-                          - description: Geojson reference to the item. MultiLineString
-                            properties:
-                              bbox:
-                                items:
-                                  type: number
-                                minItems: 4
-                                type: array
-                              coordinates:
-                                items:
-                                  items:
-                                  minItems: 2
-                                  type: array
-                                type: array
-                              type:
-                                enum:
-                                  - MultiLineString
-                                type: string
-                            required:
-                              - type
-                              - coordinates
-                            title: GeoJSON MultiLineString
-                            type: object
-                            x-ngsi:
-                              type: GeoProperty
-                          - description: Geojson reference to the item. MultiLineString
-                            properties:
-                              bbox:
-                                items:
-                                  type: number
-                                minItems: 4
-                                type: array
-                              coordinates:
-                                items:
-                                  items:
-                                  type: array
-                                type: array
-                              type:
-                                enum:
-                                  - MultiPolygon
-                                type: string
-                            required:
-                              - type
-                              - coordinates
-                            title: GeoJSON MultiPolygon
-                            type: object
-                            x-ngsi:
-                              type: GeoProperty
+                          - {}
+                          - {}
+                          - {}
+                          - {}
+                          - {}
+                          - {}
                         x-ngsi:
                           type: GeoProperty
                     type: object
@@ -858,15 +797,15 @@ CurriculumVitae:
       description: Items describing the professional experience
       properties:
         jobs:
-          description: 'List of companies, Public Institutions, NGO or other organizations where you work or have worked for a salary.'
+          description: List of companies, Public Institutions, NGO or other organizations where you work or have worked for a salary.
           items:
-            description: 'Company, Public Institution, NGO or other organizations where you work or have worked for a salary.'
+            description: Company, Public Institution, NGO or other organizations where you work or have worked for a salary.
             properties:
               organization:
-                description: 'Organization, Company, Institution, Administration, Project or Initiative related to my career.'
+                description: Organization, Company, Institution, Administration, Project or Initiative related to my career.
                 properties:
                   URL:
-                    description: 'Link to the site of the Organization, Company, Institution, Administration, Project or Initiative related to my career.'
+                    description: Link to the site of the Organization, Company, Institution, Administration, Project or Initiative related to my career.
                     format: uri
                     type: string
                     x-ngsi:
@@ -875,36 +814,36 @@ CurriculumVitae:
                     description: The mailing address
                     properties:
                       addressCountry:
-                        description: 'The country. For example, Spain'
+                        description: The country. For example, Spain
                         type: string
                         x-ngsi:
                           model: https://schema.org/addressCountry
                           type: Property
                       addressLocality:
-                        description: 'The locality in which the street address is, and which is in the region'
+                        description: The locality in which the street address is, and which is in the region
                         type: string
                         x-ngsi:
                           model: https://schema.org/addressLocality
                           type: Property
                       addressRegion:
-                        description: 'The region in which the locality is, and which is in the country'
+                        description: The region in which the locality is, and which is in the country
                         type: string
                         x-ngsi:
                           model: https://schema.org/addressRegion
                           type: Property
                       district:
-                        description: 'A district is a type of administrative division that, in some countries, is managed by the local government'
+                        description: A district is a type of administrative division that, in some countries, is managed by the local government
                         type: string
                         x-ngsi:
                           type: Property
                       postOfficeBoxNumber:
-                        description: 'The post office box number for PO box addresses. For example, 03578'
+                        description: The post office box number for PO box addresses. For example, 03578
                         type: string
                         x-ngsi:
                           model: https://schema.org/postOfficeBoxNumber
                           type: Property
                       postalCode:
-                        description: 'The postal code. For example, 24004'
+                        description: The postal code. For example, 24004
                         type: string
                         x-ngsi:
                           model: https://schema.org/https://schema.org/postalCode
@@ -925,12 +864,12 @@ CurriculumVitae:
                       model: https://schema.org/address
                       type: Property
                   description:
-                    description: 'Description of the organization, Company, Institution, Administration, Project or Initiative related to my career.'
+                    description: Description of the organization, Company, Institution, Administration, Project or Initiative related to my career.
                     type: string
                     x-ngsi:
                       type: Property
                   image:
-                    description: 'Link adn alternative description to the file wth the picture, thumbnail or avatar'
+                    description: Link adn alternative description to the file wth the picture, thumbnail or avatar
                     properties:
                       alt:
                         description: Alternative description of the image
@@ -965,7 +904,7 @@ CurriculumVitae:
                     x-ngsi:
                       type: Property
                   name:
-                    description: 'Name of the organization, Company, Institution, Administration, Project or Initiative related to my career.'
+                    description: Name of the organization, Company, Institution, Administration, Project or Initiative related to my career.
                     type: string
                     x-ngsi:
                       type: Property
@@ -983,11 +922,7 @@ CurriculumVitae:
                         properties:
                           actions:
                             description: Actions taken to solve the challenges while playing this role
-                            items:
-                              description: Every action taken to solve the challenges while playing this role
-                              type: string
-                              x-ngsi:
-                                type: Property
+                            items: {}
                             type: array
                             x-ngsi:
                               type: Property
@@ -1002,7 +937,7 @@ CurriculumVitae:
                         type: Property
                     competences:
                       items:
-                        description: 'Any competence used to complete professional tasks (tools proficiency as ''Excel'', technologies mastered as ''JAVA'', practices learned as ''TDD'', hardware you know how to handle as vehicles or construction tools, and know-how domains as ''banking'' or ''russia'')'
+                        description: Any competence used to complete professional tasks (tools proficiency as 'Excel', technologies mastered as 'JAVA', practices learned as 'TDD', hardware you know how to handle as vehicles or construction tools, and know-how domains as 'banking' or 'russia')
                         properties:
                           description:
                             description: Description of the competence
@@ -1046,37 +981,8 @@ CurriculumVitae:
                         description: A Person data
                         properties:
                           avatar:
-                            description: 'Link adn alternative description to the file wth the picture, thumbnail or avatar'
-                            properties:
-                              alt:
-                                description: Alternative description of the image
-                                type: string
-                              data:
-                                description: The raw data of the image
-                                type: string
-                                x-ngsi:
-                                  type: Property
-                              encoding:
-                                description: The constant value base64 for encoding the images
-                                enum:
-                                  - base64
-                                type: string
-                                x-ngsi:
-                                  type: Property
-                              link:
-                                description: 'Link to the stored image '
-                                format: uri
-                                type: string
-                                x-ngsi:
-                                  type: Property
-                              mediaType:
-                                description: the media type of the image
-                                enum:
-                                  - image/png
-                                  - image/jpeg
-                                type: string
-                                x-ngsi:
-                                  type: Property
+                            description: Link adn alternative description to the file wth the picture, thumbnail or avatar
+                            properties: {}
                             type: object
                             x-ngsi:
                               type: Property
@@ -1086,69 +992,9 @@ CurriculumVitae:
                             type: string
                           contact:
                             anyOf:
-                              - properties:
-                                  publicProfiles:
-                                    description: Online services that provide a way to contact a person without exposing mail or phone number.
-                                    items:
-                                      properties:
-                                        URL:
-                                          description: Link to the candidate's profiles
-                                          format: uri
-                                          type: string
-                                          x-ngsi:
-                                            type: Property
-                                        type:
-                                          description: Public profiles in social networks or equivalent resources
-                                          enum:
-                                            - github
-                                            - linkedin
-                                            - manfred
-                                            - other
-                                            - stackoverflow
-                                            - twitter
-                                            - xing
-                                            - website
-                                          type: string
-                                          x-ngsi:
-                                            type: Property
-                                      type: object
-                                    type: array
-                                    x-ngsi:
-                                      type: Property
-                                type: object
-                              - properties:
-                                  phoneNumbers:
-                                    description: Phone numbers to contact the candidate
-                                    items:
-                                      properties:
-                                        countryCode:
-                                          description: Country calling code as defined in International Telecommunication Union (ITU) standards E.123 and E.164.
-                                          type: number
-                                          x-ngsi:
-                                            type: Property
-                                        number:
-                                          description: Phone number without the country prefix
-                                          type: string
-                                          x-ngsi:
-                                            type: Property
-                                      type: object
-                                    type: array
-                                    x-ngsi:
-                                      type: Property
-                                type: object
-                              - properties:
-                                  contactMails:
-                                    description: Contact emails of the candidate
-                                    items:
-                                      description: Every contact email of the candidate
-                                      format: email
-                                      type: string
-                                      x-ngsi:
-                                        type: Property
-                                    type: array
-                                    x-ngsi:
-                                      type: Property
-                                type: object
+                              - {}
+                              - {}
+                              - {}
                             description: A way to contact a specific person
                             type: object
                             x-ngsi:
@@ -1159,151 +1005,14 @@ CurriculumVitae:
                             x-ngsi:
                               type: Property
                           location:
-                            description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+                            description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
                             oneOf:
-                              - description: Geojson reference to the item. Point
-                                properties:
-                                  bbox:
-                                    items:
-                                      type: number
-                                    minItems: 4
-                                    type: array
-                                  coordinates:
-                                    items:
-                                      type: number
-                                    minItems: 2
-                                    type: array
-                                  type:
-                                    enum:
-                                      - Point
-                                    type: string
-                                required:
-                                  - type
-                                  - coordinates
-                                title: GeoJSON Point
-                                type: object
-                                x-ngsi:
-                                  type: GeoProperty
-                              - description: Geojson reference to the item. LineString
-                                properties:
-                                  bbox:
-                                    items:
-                                      type: number
-                                    minItems: 4
-                                    type: array
-                                  coordinates:
-                                    items:
-                                      items:
-                                      minItems: 2
-                                      type: array
-                                    minItems: 2
-                                    type: array
-                                  type:
-                                    enum:
-                                      - LineString
-                                    type: string
-                                required:
-                                  - type
-                                  - coordinates
-                                title: GeoJSON LineString
-                                type: object
-                                x-ngsi:
-                                  type: GeoProperty
-                              - description: Geojson reference to the item. Polygon
-                                properties:
-                                  bbox:
-                                    items:
-                                      type: number
-                                    minItems: 4
-                                    type: array
-                                  coordinates:
-                                    items:
-                                      items:
-                                      minItems: 4
-                                      type: array
-                                    type: array
-                                  type:
-                                    enum:
-                                      - Polygon
-                                    type: string
-                                required:
-                                  - type
-                                  - coordinates
-                                title: GeoJSON Polygon
-                                type: object
-                                x-ngsi:
-                                  type: GeoProperty
-                              - description: Geojson reference to the item. MultiPoint
-                                properties:
-                                  bbox:
-                                    items:
-                                      type: number
-                                    minItems: 4
-                                    type: array
-                                  coordinates:
-                                    items:
-                                      items:
-                                      minItems: 2
-                                      type: array
-                                    type: array
-                                  type:
-                                    enum:
-                                      - MultiPoint
-                                    type: string
-                                required:
-                                  - type
-                                  - coordinates
-                                title: GeoJSON MultiPoint
-                                type: object
-                                x-ngsi:
-                                  type: GeoProperty
-                              - description: Geojson reference to the item. MultiLineString
-                                properties:
-                                  bbox:
-                                    items:
-                                      type: number
-                                    minItems: 4
-                                    type: array
-                                  coordinates:
-                                    items:
-                                      items:
-                                      minItems: 2
-                                      type: array
-                                    type: array
-                                  type:
-                                    enum:
-                                      - MultiLineString
-                                    type: string
-                                required:
-                                  - type
-                                  - coordinates
-                                title: GeoJSON MultiLineString
-                                type: object
-                                x-ngsi:
-                                  type: GeoProperty
-                              - description: Geojson reference to the item. MultiLineString
-                                properties:
-                                  bbox:
-                                    items:
-                                      type: number
-                                    minItems: 4
-                                    type: array
-                                  coordinates:
-                                    items:
-                                      items:
-                                      type: array
-                                    type: array
-                                  type:
-                                    enum:
-                                      - MultiPolygon
-                                    type: string
-                                required:
-                                  - type
-                                  - coordinates
-                                title: GeoJSON MultiPolygon
-                                type: object
-                                x-ngsi:
-                                  type: GeoProperty
+                              - {}
+                              - {}
+                              - {}
+                              - {}
+                              - {}
+                              - {}
                             x-ngsi:
                               type: GeoProperty
                           name:
@@ -1315,7 +1024,7 @@ CurriculumVitae:
                             description: Surname o Surnames of the person
                             type: string
                           title:
-                            description: 'Role, relationship or activity related to the person.'
+                            description: Role, relationship or activity related to the person.
                             type: string
                         type: object
                       type: array
@@ -1355,21 +1064,21 @@ CurriculumVitae:
           items:
             properties:
               details:
-                description: 'Organization, Company, Institution, Administration, Project or Initiative related to my career.'
+                description: Organization, Company, Institution, Administration, Project or Initiative related to my career.
                 properties:
                   URL:
-                    description: 'Link to the site of the Organization, Company, Institution, Administration, Project or Initiative related to my career'
+                    description: Link to the site of the Organization, Company, Institution, Administration, Project or Initiative related to my career
                     format: uri
                     type: string
                     x-ngsi:
                       type: Property
                   description:
-                    description: 'Description of the Organization, Company, Institution, Administration, Project or Initiative related to my career'
+                    description: Description of the Organization, Company, Institution, Administration, Project or Initiative related to my career
                     type: string
                     x-ngsi:
                       type: Property
                   image:
-                    description: 'Link adn alternative description to the file wth the picture, thumbnail or avatar'
+                    description: Link adn alternative description to the file wth the picture, thumbnail or avatar
                     properties:
                       alt:
                         description: Alternative description of the image
@@ -1404,101 +1113,18 @@ CurriculumVitae:
                     x-ngsi:
                       type: Property
                   location:
-                    description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+                    description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
                     oneOf:
-                      - bbox:
-                          items:
-                            type: number
-                          minItems: 4
-                          type: array
-                        coordinates:
-                          items:
-                            type: number
-                          minItems: 2
-                          type: array
-                        type:
-                          enum:
-                            - Point
-                          type: string
-                      - bbox:
-                          items:
-                            type: number
-                          minItems: 4
-                          type: array
-                        coordinates:
-                          items:
-                            items:
-                            minItems: 2
-                            type: array
-                          minItems: 2
-                          type: array
-                        type:
-                          enum:
-                            - LineString
-                          type: string
-                      - bbox:
-                          items:
-                            type: number
-                          minItems: 4
-                          type: array
-                        coordinates:
-                          items:
-                            items:
-                            minItems: 4
-                            type: array
-                          type: array
-                        type:
-                          enum:
-                            - Polygon
-                          type: string
-                      - bbox:
-                          items:
-                            type: number
-                          minItems: 4
-                          type: array
-                        coordinates:
-                          items:
-                            items:
-                            minItems: 2
-                            type: array
-                          type: array
-                        type:
-                          enum:
-                            - MultiPoint
-                          type: string
-                      - bbox:
-                          items:
-                            type: number
-                          minItems: 4
-                          type: array
-                        coordinates:
-                          items:
-                            items:
-                            minItems: 2
-                            type: array
-                          type: array
-                        type:
-                          enum:
-                            - MultiLineString
-                          type: string
-                      - bbox:
-                          items:
-                            type: number
-                          minItems: 4
-                          type: array
-                        coordinates:
-                          items:
-                            items:
-                            type: array
-                          type: array
-                        type:
-                          enum:
-                            - MultiPolygon
-                          type: string
+                      - {}
+                      - {}
+                      - {}
+                      - {}
+                      - {}
+                      - {}
                     x-ngsi:
                       type: GeoProperty
                   name:
-                    description: 'Name of the Organization, Company, Institution, Administration, Project or Initiative related to my career'
+                    description: Name of the Organization, Company, Institution, Administration, Project or Initiative related to my career
                     type: string
                     x-ngsi:
                       type: Property
@@ -1515,11 +1141,7 @@ CurriculumVitae:
                         properties:
                           actions:
                             description: Actions taken to solve the challenges while playing this role
-                            items:
-                              description: Every action taken to solve the challenges while playing this role
-                              type: string
-                              x-ngsi:
-                                type: Property
+                            items: {}
                             type: array
                             x-ngsi:
                               type: Property
@@ -1534,7 +1156,7 @@ CurriculumVitae:
                         type: Property
                     competences:
                       items:
-                        description: 'Any competence used to complete professional tasks (tools proficiency as ''Excel'', technologies mastered as ''JAVA'', practices learned as ''TDD'', hardware you know how to handle as vehicles or construction tools, and know-how domains as ''banking'' or ''russia'')'
+                        description: Any competence used to complete professional tasks (tools proficiency as 'Excel', technologies mastered as 'JAVA', practices learned as 'TDD', hardware you know how to handle as vehicles or construction tools, and know-how domains as 'banking' or 'russia')
                         properties:
                           description:
                             description: Description of the competence
@@ -1578,37 +1200,8 @@ CurriculumVitae:
                         description: A Person data
                         properties:
                           avatar:
-                            description: 'Link adn alternative description to the file wth the picture, thumbnail or avatar'
-                            properties:
-                              alt:
-                                description: Alternative description of the image
-                                type: string
-                              data:
-                                description: The raw data of the image
-                                type: string
-                                x-ngsi:
-                                  type: Property
-                              encoding:
-                                description: The constant value base64 for encoding the images
-                                enum:
-                                  - base64
-                                type: string
-                                x-ngsi:
-                                  type: Property
-                              link:
-                                description: 'Link to the stored image '
-                                format: uri
-                                type: string
-                                x-ngsi:
-                                  type: Property
-                              mediaType:
-                                description: the media type of the image
-                                enum:
-                                  - image/png
-                                  - image/jpeg
-                                type: string
-                                x-ngsi:
-                                  type: Property
+                            description: Link adn alternative description to the file wth the picture, thumbnail or avatar
+                            properties: {}
                             type: object
                             x-ngsi:
                               type: Property
@@ -1618,69 +1211,9 @@ CurriculumVitae:
                             type: string
                           contact:
                             anyOf:
-                              - properties:
-                                  publicProfiles:
-                                    description: Online services that provide a way to contact a person without exposing mail or phone number.
-                                    items:
-                                      properties:
-                                        URL:
-                                          description: Link to the candidate's profiles
-                                          format: uri
-                                          type: string
-                                          x-ngsi:
-                                            type: Property
-                                        type:
-                                          description: Public profiles in social networks or equivalent resources
-                                          enum:
-                                            - github
-                                            - linkedin
-                                            - manfred
-                                            - other
-                                            - stackoverflow
-                                            - twitter
-                                            - xing
-                                            - website
-                                          type: string
-                                          x-ngsi:
-                                            type: Property
-                                      type: object
-                                    type: array
-                                    x-ngsi:
-                                      type: Property
-                                type: object
-                              - properties:
-                                  phoneNumbers:
-                                    description: Phone numbers to contact the candidate
-                                    items:
-                                      properties:
-                                        countryCode:
-                                          description: Country calling code as defined in International Telecommunication Union (ITU) standards E.123 and E.164.
-                                          type: number
-                                          x-ngsi:
-                                            type: Property
-                                        number:
-                                          description: Phone number without the country prefix
-                                          type: string
-                                          x-ngsi:
-                                            type: Property
-                                      type: object
-                                    type: array
-                                    x-ngsi:
-                                      type: Property
-                                type: object
-                              - properties:
-                                  contactMails:
-                                    description: Contact emails of the candidate
-                                    items:
-                                      description: Every contact email of the candidate
-                                      format: email
-                                      type: string
-                                      x-ngsi:
-                                        type: Property
-                                    type: array
-                                    x-ngsi:
-                                      type: Property
-                                type: object
+                              - {}
+                              - {}
+                              - {}
                             description: A way to contact a specific person
                             type: object
                             x-ngsi:
@@ -1691,151 +1224,14 @@ CurriculumVitae:
                             x-ngsi:
                               type: Property
                           location:
-                            description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+                            description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
                             oneOf:
-                              - description: Geojson reference to the item. Point
-                                properties:
-                                  bbox:
-                                    items:
-                                      type: number
-                                    minItems: 4
-                                    type: array
-                                  coordinates:
-                                    items:
-                                      type: number
-                                    minItems: 2
-                                    type: array
-                                  type:
-                                    enum:
-                                      - Point
-                                    type: string
-                                required:
-                                  - type
-                                  - coordinates
-                                title: GeoJSON Point
-                                type: object
-                                x-ngsi:
-                                  type: GeoProperty
-                              - description: Geojson reference to the item. LineString
-                                properties:
-                                  bbox:
-                                    items:
-                                      type: number
-                                    minItems: 4
-                                    type: array
-                                  coordinates:
-                                    items:
-                                      items:
-                                      minItems: 2
-                                      type: array
-                                    minItems: 2
-                                    type: array
-                                  type:
-                                    enum:
-                                      - LineString
-                                    type: string
-                                required:
-                                  - type
-                                  - coordinates
-                                title: GeoJSON LineString
-                                type: object
-                                x-ngsi:
-                                  type: GeoProperty
-                              - description: Geojson reference to the item. Polygon
-                                properties:
-                                  bbox:
-                                    items:
-                                      type: number
-                                    minItems: 4
-                                    type: array
-                                  coordinates:
-                                    items:
-                                      items:
-                                      minItems: 4
-                                      type: array
-                                    type: array
-                                  type:
-                                    enum:
-                                      - Polygon
-                                    type: string
-                                required:
-                                  - type
-                                  - coordinates
-                                title: GeoJSON Polygon
-                                type: object
-                                x-ngsi:
-                                  type: GeoProperty
-                              - description: Geojson reference to the item. MultiPoint
-                                properties:
-                                  bbox:
-                                    items:
-                                      type: number
-                                    minItems: 4
-                                    type: array
-                                  coordinates:
-                                    items:
-                                      items:
-                                      minItems: 2
-                                      type: array
-                                    type: array
-                                  type:
-                                    enum:
-                                      - MultiPoint
-                                    type: string
-                                required:
-                                  - type
-                                  - coordinates
-                                title: GeoJSON MultiPoint
-                                type: object
-                                x-ngsi:
-                                  type: GeoProperty
-                              - description: Geojson reference to the item. MultiLineString
-                                properties:
-                                  bbox:
-                                    items:
-                                      type: number
-                                    minItems: 4
-                                    type: array
-                                  coordinates:
-                                    items:
-                                      items:
-                                      minItems: 2
-                                      type: array
-                                    type: array
-                                  type:
-                                    enum:
-                                      - MultiLineString
-                                    type: string
-                                required:
-                                  - type
-                                  - coordinates
-                                title: GeoJSON MultiLineString
-                                type: object
-                                x-ngsi:
-                                  type: GeoProperty
-                              - description: Geojson reference to the item. MultiLineString
-                                properties:
-                                  bbox:
-                                    items:
-                                      type: number
-                                    minItems: 4
-                                    type: array
-                                  coordinates:
-                                    items:
-                                      items:
-                                      type: array
-                                    type: array
-                                  type:
-                                    enum:
-                                      - MultiPolygon
-                                    type: string
-                                required:
-                                  - type
-                                  - coordinates
-                                title: GeoJSON MultiPolygon
-                                type: object
-                                x-ngsi:
-                                  type: GeoProperty
+                              - {}
+                              - {}
+                              - {}
+                              - {}
+                              - {}
+                              - {}
                             x-ngsi:
                               type: GeoProperty
                           name:
@@ -1847,7 +1243,7 @@ CurriculumVitae:
                             description: Surname o Surnames of the person
                             type: string
                           title:
-                            description: 'Role, relationship or activity related to the person.'
+                            description: Role, relationship or activity related to the person.
                             type: string
                         type: object
                       type: array
@@ -1878,21 +1274,21 @@ CurriculumVitae:
           items:
             properties:
               details:
-                description: 'Organization, Company, Institution, Administration, Project or Initiative related to my career.'
+                description: Organization, Company, Institution, Administration, Project or Initiative related to my career.
                 properties:
                   URL:
-                    description: 'Link to the site of the Organization, Company, Institution, Administration, Project or Initiative related to my career'
+                    description: Link to the site of the Organization, Company, Institution, Administration, Project or Initiative related to my career
                     format: uri
                     type: string
                     x-ngsi:
                       type: Property
                   description:
-                    description: 'Description of the Organization, Company, Institution, Administration, Project or Initiative related to my career'
+                    description: Description of the Organization, Company, Institution, Administration, Project or Initiative related to my career
                     type: string
                     x-ngsi:
                       type: Property
                   image:
-                    description: 'Link adn alternative description to the file wth the picture, thumbnail or avatar'
+                    description: Link adn alternative description to the file wth the picture, thumbnail or avatar
                     properties:
                       alt:
                         description: Alternative description of the image
@@ -1927,101 +1323,18 @@ CurriculumVitae:
                     x-ngsi:
                       type: Property
                   location:
-                    description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+                    description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
                     oneOf:
-                      - bbox:
-                          items:
-                            type: number
-                          minItems: 4
-                          type: array
-                        coordinates:
-                          items:
-                            type: number
-                          minItems: 2
-                          type: array
-                        type:
-                          enum:
-                            - Point
-                          type: string
-                      - bbox:
-                          items:
-                            type: number
-                          minItems: 4
-                          type: array
-                        coordinates:
-                          items:
-                            items:
-                            minItems: 2
-                            type: array
-                          minItems: 2
-                          type: array
-                        type:
-                          enum:
-                            - LineString
-                          type: string
-                      - bbox:
-                          items:
-                            type: number
-                          minItems: 4
-                          type: array
-                        coordinates:
-                          items:
-                            items:
-                            minItems: 4
-                            type: array
-                          type: array
-                        type:
-                          enum:
-                            - Polygon
-                          type: string
-                      - bbox:
-                          items:
-                            type: number
-                          minItems: 4
-                          type: array
-                        coordinates:
-                          items:
-                            items:
-                            minItems: 2
-                            type: array
-                          type: array
-                        type:
-                          enum:
-                            - MultiPoint
-                          type: string
-                      - bbox:
-                          items:
-                            type: number
-                          minItems: 4
-                          type: array
-                        coordinates:
-                          items:
-                            items:
-                            minItems: 2
-                            type: array
-                          type: array
-                        type:
-                          enum:
-                            - MultiLineString
-                          type: string
-                      - bbox:
-                          items:
-                            type: number
-                          minItems: 4
-                          type: array
-                        coordinates:
-                          items:
-                            items:
-                            type: array
-                          type: array
-                        type:
-                          enum:
-                            - MultiPolygon
-                          type: string
+                      - {}
+                      - {}
+                      - {}
+                      - {}
+                      - {}
+                      - {}
                     x-ngsi:
                       type: GeoProperty
                   name:
-                    description: 'Name of the Organization, Company, Institution, Administration, Project or Initiative related to my career'
+                    description: Name of the Organization, Company, Institution, Administration, Project or Initiative related to my career
                     type: string
                     x-ngsi:
                       type: Property
@@ -2033,7 +1346,7 @@ CurriculumVitae:
                 type: string
               relatedCompetences:
                 items:
-                  description: 'Any competence used to complete professional tasks (tools proficiency as ''Excel'', technologies mastered as ''JAVA'', practices learned as ''TDD'', hardware you know how to handle as vehicles or construction tools, and know-how domains as ''banking'' or ''russia'')'
+                  description: Any competence used to complete professional tasks (tools proficiency as 'Excel', technologies mastered as 'JAVA', practices learned as 'TDD', hardware you know how to handle as vehicles or construction tools, and know-how domains as 'banking' or 'russia')
                   properties:
                     description:
                       description: Description of the competence
@@ -2101,7 +1414,7 @@ CurriculumVitae:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     interestingFacts:
       description: 'Facts that define you: your IDE, your favorite books,  your football team...'
       items:
@@ -2122,7 +1435,7 @@ CurriculumVitae:
         type: Property
     knowledge:
       hardSkills:
-        description: 'Property. HardSkills are a subset of competence types (tool, technology or hardware).'
+        description: Property. HardSkills are a subset of competence types (tool, technology or hardware).
         items:
           properties:
             level:
@@ -2133,7 +1446,7 @@ CurriculumVitae:
                 - intermediate
               type: string
             skill:
-              description: 'Any competence used to complete professional tasks (tools proficiency as ''Excel'', technologies mastered as ''JAVA'', practices learned as ''TDD'', hardware you know how to handle as vehicles or construction tools, and know-how domains as ''banking'' or ''russia'')'
+              description: Any competence used to complete professional tasks (tools proficiency as 'Excel', technologies mastered as 'JAVA', practices learned as 'TDD', hardware you know how to handle as vehicles or construction tools, and know-how domains as 'banking' or 'russia')
               properties:
                 description:
                   description: Property. Description of the competence
@@ -2171,7 +1484,7 @@ CurriculumVitae:
                   - Native or bilingual proficiency
                 type: string
               name:
-                description: 'A language expressed as a [ISO 639-1 code](https://en.wikipedia.org/wiki/ISO_639-1)'
+                description: A language expressed as a [ISO 639-1 code](https://en.wikipedia.org/wiki/ISO_639-1)
                 type: string
                 x-ngsi:
                   type: Property
@@ -2189,7 +1502,7 @@ CurriculumVitae:
                 - intermediate
               type: string
             skill:
-              description: 'Any competence used to complete professional tasks (tools proficiency as ''Excel'', technologies mastered as ''JAVA'', practices learned as ''TDD'', hardware you know how to handle as vehicles or construction tools, and know-how domains as ''banking'' or ''russia'')'
+              description: Any competence used to complete professional tasks (tools proficiency as 'Excel', technologies mastered as 'JAVA', practices learned as 'TDD', hardware you know how to handle as vehicles or construction tools, and know-how domains as 'banking' or 'russia')
               properties:
                 description:
                   description: Property. Description of the competence
@@ -2219,21 +1532,21 @@ CurriculumVitae:
               description: Property. Long description of the study
               type: string
             finishDate:
-              description: 'Property. Date when studies finished (if finished), with or without obtaining a degree'
+              description: Property. Date when studies finished (if finished), with or without obtaining a degree
               format: date
               type: string
             institution:
-              description: 'Property. Organization, Company, Institution, Administration, Project or Initiative related to my career.'
+              description: Property. Organization, Company, Institution, Administration, Project or Initiative related to my career.
               properties:
                 URL:
-                  description: 'Property. Link to the site of the Organization, Company, Institution, Administration, Project or Initiative related to my career'
+                  description: Property. Link to the site of the Organization, Company, Institution, Administration, Project or Initiative related to my career
                   format: uri
                   type: string
                 description:
-                  description: 'Property. Description of the Organization, Company, Institution, Administration, Project or Initiative related to my career'
+                  description: Property. Description of the Organization, Company, Institution, Administration, Project or Initiative related to my career
                   type: string
                 image:
-                  description: 'Property. Link adn alternative description to the file wth the picture, thumbnail or avatar'
+                  description: Property. Link adn alternative description to the file wth the picture, thumbnail or avatar
                   properties:
                     alt:
                       description: Alternative description of the image
@@ -2258,16 +1571,18 @@ CurriculumVitae:
                       type: string
                   type: object
                 location:
-                  description: 'GeoProperty. Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+                  description: GeoProperty. Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
                   oneOf:
                     - description: GeoProperty. Geojson reference to the item. Point
                       properties:
                         bbox:
+                          description: Property. BBox of the  Point
                           items:
                             type: number
                           minItems: 4
                           type: array
                         coordinates:
+                          description: Property. Coordinates of the Point
                           items:
                             type: number
                           minItems: 2
@@ -2284,11 +1599,13 @@ CurriculumVitae:
                     - description: GeoProperty. Geojson reference to the item. LineString
                       properties:
                         bbox:
+                          description: Property. BBox coordinates of the LineString
                           items:
                             type: number
                           minItems: 4
                           type: array
                         coordinates:
+                          description: Property. Coordinates of the LineString
                           items:
                             items:
                               type: number
@@ -2308,11 +1625,13 @@ CurriculumVitae:
                     - description: GeoProperty. Geojson reference to the item. Polygon
                       properties:
                         bbox:
+                          description: Property. BBox coordinates of the Polygon
                           items:
                             type: number
                           minItems: 4
                           type: array
                         coordinates:
+                          description: Property. Coordinates of the Polygon
                           items:
                             items:
                               items:
@@ -2334,11 +1653,13 @@ CurriculumVitae:
                     - description: GeoProperty. Geojson reference to the item. MultiPoint
                       properties:
                         bbox:
+                          description: Property. BBox coordinates of the LineString
                           items:
                             type: number
                           minItems: 4
                           type: array
                         coordinates:
+                          description: Property. Coordinates of the MulitPoint
                           items:
                             items:
                               type: number
@@ -2357,11 +1678,13 @@ CurriculumVitae:
                     - description: GeoProperty. Geojson reference to the item. MultiLineString
                       properties:
                         bbox:
+                          description: Property. BBox coordinates of the LineString
                           items:
                             type: number
                           minItems: 4
                           type: array
                         coordinates:
+                          description: Property. Coordinates of the MultiLineString
                           items:
                             items:
                               items:
@@ -2388,6 +1711,7 @@ CurriculumVitae:
                           minItems: 4
                           type: array
                         coordinates:
+                          description: Property. Coordinates of the MultiPolygon
                           items:
                             items:
                               items:
@@ -2409,12 +1733,12 @@ CurriculumVitae:
                       title: GeoJSON MultiPolygon
                       type: object
                 name:
-                  description: 'Property. Name of the Organization, Company, Institution, Administration, Project or Initiative related to my career'
+                  description: Property. Name of the Organization, Company, Institution, Administration, Project or Initiative related to my career
                   type: string
               type: object
             linkedCompetences:
               items:
-                description: 'Any competence used to complete professional tasks (tools proficiency as ''Excel'', technologies mastered as ''JAVA'', practices learned as ''TDD'', hardware you know how to handle as vehicles or construction tools, and know-how domains as ''banking'' or ''russia'')'
+                description: Any competence used to complete professional tasks (tools proficiency as 'Excel', technologies mastered as 'JAVA', practices learned as 'TDD', hardware you know how to handle as vehicles or construction tools, and know-how domains as 'banking' or 'russia')
                 properties:
                   description:
                     description: Property. Description of the competence
@@ -2434,7 +1758,7 @@ CurriculumVitae:
                 type: object
               type: array
             name:
-              description: 'Property. Name of the study, in example Software Engineering, Certified ScrumMaster, etc'
+              description: Property. Name of the study, in example Software Engineering, Certified ScrumMaster, etc
               type: string
             startDate:
               description: Property. Date when studies started in ISO 86401format yyyy-mm-dd
@@ -2452,20 +1776,26 @@ CurriculumVitae:
         type: array
       type: object
     location:
-      description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+      description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
       oneOf:
         - description: Geojson reference to the item. Point
           properties:
             bbox:
+              description: BBox of the  Point
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Point
               items:
                 type: number
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Point
@@ -2480,11 +1810,15 @@ CurriculumVitae:
         - description: Geojson reference to the item. LineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the LineString
               items:
                 items:
                   type: number
@@ -2492,6 +1826,8 @@ CurriculumVitae:
                 type: array
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - LineString
@@ -2506,11 +1842,15 @@ CurriculumVitae:
         - description: Geojson reference to the item. Polygon
           properties:
             bbox:
+              description: BBox coordinates of the Polygon
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Polygon
               items:
                 items:
                   items:
@@ -2520,6 +1860,8 @@ CurriculumVitae:
                 minItems: 4
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Polygon
@@ -2534,17 +1876,23 @@ CurriculumVitae:
         - description: Geojson reference to the item. MultiPoint
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MulitPoint
               items:
                 items:
                   type: number
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPoint
@@ -2559,11 +1907,15 @@ CurriculumVitae:
         - description: Geojson reference to the item. MultiLineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MultiLineString
               items:
                 items:
                   items:
@@ -2573,6 +1925,8 @@ CurriculumVitae:
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiLineString
@@ -2592,6 +1946,7 @@ CurriculumVitae:
               minItems: 4
               type: array
             coordinates:
+              description: Coordinates of the MultiPolygon
               items:
                 items:
                   items:
@@ -2603,6 +1958,8 @@ CurriculumVitae:
                   type: array
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPolygon
@@ -2644,7 +2001,7 @@ CurriculumVitae:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Property
@@ -2663,7 +2020,7 @@ CurriculumVitae:
               description: A Person data
               properties:
                 avatar:
-                  description: 'Link adn alternative description to the file wth the picture, thumbnail or avatar'
+                  description: Link adn alternative description to the file wth the picture, thumbnail or avatar
                   properties:
                     alt:
                       description: Alternative description of the image
@@ -2776,20 +2133,26 @@ CurriculumVitae:
                   x-ngsi:
                     type: Property
                 location:
-                  description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+                  description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
                   oneOf:
                     - description: Geojson reference to the item. Point
                       properties:
                         bbox:
+                          description: BBox of the  Point
                           items:
                             type: number
                           minItems: 4
                           type: array
+                          x-ngsi:
+                            type: Property
                         coordinates:
+                          description: Coordinates of the Point
                           items:
                             type: number
                           minItems: 2
                           type: array
+                          x-ngsi:
+                            type: Property
                         type:
                           enum:
                             - Point
@@ -2804,11 +2167,15 @@ CurriculumVitae:
                     - description: Geojson reference to the item. LineString
                       properties:
                         bbox:
+                          description: BBox coordinates of the LineString
                           items:
                             type: number
                           minItems: 4
                           type: array
+                          x-ngsi:
+                            type: Property
                         coordinates:
+                          description: Coordinates of the LineString
                           items:
                             items:
                               type: number
@@ -2816,6 +2183,8 @@ CurriculumVitae:
                             type: array
                           minItems: 2
                           type: array
+                          x-ngsi:
+                            type: Property
                         type:
                           enum:
                             - LineString
@@ -2830,20 +2199,25 @@ CurriculumVitae:
                     - description: Geojson reference to the item. Polygon
                       properties:
                         bbox:
+                          description: BBox coordinates of the Polygon
                           items:
                             type: number
                           minItems: 4
                           type: array
+                          x-ngsi:
+                            type: Property
                         coordinates:
+                          description: Coordinates of the Polygon
                           items:
                             items:
-                              items:
-                                type: number
+                              items: {}
                               minItems: 2
                               type: array
                             minItems: 4
                             type: array
                           type: array
+                          x-ngsi:
+                            type: Property
                         type:
                           enum:
                             - Polygon
@@ -2858,17 +2232,23 @@ CurriculumVitae:
                     - description: Geojson reference to the item. MultiPoint
                       properties:
                         bbox:
+                          description: BBox coordinates of the LineString
                           items:
                             type: number
                           minItems: 4
                           type: array
+                          x-ngsi:
+                            type: Property
                         coordinates:
+                          description: Coordinates of the MulitPoint
                           items:
                             items:
                               type: number
                             minItems: 2
                             type: array
                           type: array
+                          x-ngsi:
+                            type: Property
                         type:
                           enum:
                             - MultiPoint
@@ -2883,20 +2263,25 @@ CurriculumVitae:
                     - description: Geojson reference to the item. MultiLineString
                       properties:
                         bbox:
+                          description: BBox coordinates of the LineString
                           items:
                             type: number
                           minItems: 4
                           type: array
+                          x-ngsi:
+                            type: Property
                         coordinates:
+                          description: Coordinates of the MultiLineString
                           items:
                             items:
-                              items:
-                                type: number
+                              items: {}
                               minItems: 2
                               type: array
                             minItems: 2
                             type: array
                           type: array
+                          x-ngsi:
+                            type: Property
                         type:
                           enum:
                             - MultiLineString
@@ -2916,17 +2301,16 @@ CurriculumVitae:
                           minItems: 4
                           type: array
                         coordinates:
+                          description: Coordinates of the MultiPolygon
                           items:
                             items:
-                              items:
-                                items:
-                                  type: number
-                                minItems: 2
-                                type: array
+                              items: {}
                               minItems: 4
                               type: array
                             type: array
                           type: array
+                          x-ngsi:
+                            type: Property
                         type:
                           enum:
                             - MultiPolygon
@@ -2949,7 +2333,7 @@ CurriculumVitae:
                   description: Surname o Surnames of the person
                   type: string
                 title:
-                  description: 'Role, relationship or activity related to the person.'
+                  description: Role, relationship or activity related to the person.
                   type: string
               type: object
             type: array
@@ -3029,7 +2413,7 @@ CurriculumVitae:
       description: CV Settings
       properties:
         language:
-          description: 'The language of the CV expressed as a [ISO 639-1 code](https://en.wikipedia.org/wiki/ISO_639-1)'
+          description: The language of the CV expressed as a [ISO 639-1 code](https://en.wikipedia.org/wiki/ISO_639-1)
           type: string
           x-ngsi:
             type: Property
@@ -3043,12 +2427,12 @@ CurriculumVitae:
       x-ngsi:
         type: Property
     significativeRelationships:
-      description: 'Friends or colleagues with whom I have worked or not, whose relationship with me can help define me as a professional.'
+      description: Friends or colleagues with whom I have worked or not, whose relationship with me can help define me as a professional.
       items:
         description: A Person data
         properties:
           avatar:
-            description: 'Link adn alternative description to the file wth the picture, thumbnail or avatar'
+            description: Link adn alternative description to the file wth the picture, thumbnail or avatar
             properties:
               alt:
                 description: Alternative description of the image
@@ -3161,20 +2545,26 @@ CurriculumVitae:
             x-ngsi:
               type: Property
           location:
-            description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+            description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
             oneOf:
               - description: Geojson reference to the item. Point
                 properties:
                   bbox:
+                    description: BBox of the  Point
                     items:
                       type: number
                     minItems: 4
                     type: array
+                    x-ngsi:
+                      type: Property
                   coordinates:
+                    description: Coordinates of the Point
                     items:
                       type: number
                     minItems: 2
                     type: array
+                    x-ngsi:
+                      type: Property
                   type:
                     enum:
                       - Point
@@ -3189,11 +2579,15 @@ CurriculumVitae:
               - description: Geojson reference to the item. LineString
                 properties:
                   bbox:
+                    description: BBox coordinates of the LineString
                     items:
                       type: number
                     minItems: 4
                     type: array
+                    x-ngsi:
+                      type: Property
                   coordinates:
+                    description: Coordinates of the LineString
                     items:
                       items:
                         type: number
@@ -3201,6 +2595,8 @@ CurriculumVitae:
                       type: array
                     minItems: 2
                     type: array
+                    x-ngsi:
+                      type: Property
                   type:
                     enum:
                       - LineString
@@ -3215,11 +2611,15 @@ CurriculumVitae:
               - description: Geojson reference to the item. Polygon
                 properties:
                   bbox:
+                    description: BBox coordinates of the Polygon
                     items:
                       type: number
                     minItems: 4
                     type: array
+                    x-ngsi:
+                      type: Property
                   coordinates:
+                    description: Coordinates of the Polygon
                     items:
                       items:
                         items:
@@ -3229,6 +2629,8 @@ CurriculumVitae:
                       minItems: 4
                       type: array
                     type: array
+                    x-ngsi:
+                      type: Property
                   type:
                     enum:
                       - Polygon
@@ -3243,17 +2645,23 @@ CurriculumVitae:
               - description: Geojson reference to the item. MultiPoint
                 properties:
                   bbox:
+                    description: BBox coordinates of the LineString
                     items:
                       type: number
                     minItems: 4
                     type: array
+                    x-ngsi:
+                      type: Property
                   coordinates:
+                    description: Coordinates of the MulitPoint
                     items:
                       items:
                         type: number
                       minItems: 2
                       type: array
                     type: array
+                    x-ngsi:
+                      type: Property
                   type:
                     enum:
                       - MultiPoint
@@ -3268,11 +2676,15 @@ CurriculumVitae:
               - description: Geojson reference to the item. MultiLineString
                 properties:
                   bbox:
+                    description: BBox coordinates of the LineString
                     items:
                       type: number
                     minItems: 4
                     type: array
+                    x-ngsi:
+                      type: Property
                   coordinates:
+                    description: Coordinates of the MultiLineString
                     items:
                       items:
                         items:
@@ -3282,6 +2694,8 @@ CurriculumVitae:
                       minItems: 2
                       type: array
                     type: array
+                    x-ngsi:
+                      type: Property
                   type:
                     enum:
                       - MultiLineString
@@ -3301,17 +2715,19 @@ CurriculumVitae:
                     minItems: 4
                     type: array
                   coordinates:
+                    description: Coordinates of the MultiPolygon
                     items:
                       items:
                         items:
-                          items:
-                            type: number
+                          items: {}
                           minItems: 2
                           type: array
                         minItems: 4
                         type: array
                       type: array
                     type: array
+                    x-ngsi:
+                      type: Property
                   type:
                     enum:
                       - MultiPolygon
@@ -3334,14 +2750,14 @@ CurriculumVitae:
             description: Surname o Surnames of the person
             type: string
           title:
-            description: 'Role, relationship or activity related to the person.'
+            description: Role, relationship or activity related to the person.
             type: string
         type: object
       type: array
       x-ngsi:
         type: Property
     source:
-      description: 'A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object'
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
       type: string
       x-ngsi:
         type: Property
@@ -3357,7 +2773,7 @@ CurriculumVitae:
     - type
   type: object
   x-derived-from: https://github.com/getmanfred/mac/blob/master/schema/schema.json
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2024 Contributors to Smart Data Models Program'
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.HumanResources/blob/master/CurriculumVitae/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.HumanResources/CurriculumVitae/schema.json
   x-model-tags: Manfred
