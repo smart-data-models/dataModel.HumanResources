@@ -9,7 +9,7 @@ An open Curriculum vitae format
 Mapped from the original http://github.com/manfred/mac/schema.json location has been replaced by the location in most of SDM. also removed most of the required attributes and restrictions for allowing different uses of the data model. Addresses and locations have been adapted to the SDM (schema.org).
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.HumanResources/CurriculumVitae/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.HumanResources/CurriculumVitae/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.HumanResources/blob/master/CurriculumVitae/doc/spec.md)
 
