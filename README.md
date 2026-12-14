@@ -9,10 +9,16 @@ The following entity types are available:
 
 
 ### Contributors
-[Link](https://github.com/smart-data-models/dataModel.HumanResources/blob/master/CONTRIBUTORS.yaml) to the 1 current contributors of the data models of this Subject.
+[Link](https://github.com/smart-data-models/dataModel.HumanResources/blob/master/CONTRIBUTORS.yaml) to the 4 current contributors of the data models of this Subject.
 
 
 ### Contribution
 You can raise an [issue](https://github.com/smart-data-models/dataModel.HumanResources/issues) or submit your [PR](https://github.com/smart-data-models/dataModel.HumanResources/pulls) on existing data models
 
 content to be shown after the regular contents of the subject README.md
+
+### Stay up to date
+
+Get the latest updates on the data models on [smartdatamodels.org](https://smartdatamodels.org).
+
+Subscribe to the [newsletter](https://smartdatamodels.org/index.php/subscriptions-page/) to receive the updates by email.
